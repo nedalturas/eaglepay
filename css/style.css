@@ -1065,10 +1065,10 @@
       .deals-grid {
         grid-template-columns: repeat(2, 1fr);
       }
-
+/*
       .hero-card-container {
         padding: 36px 26px;
-      }
+      } */
     }
 
     @media (max-width: 680px) {
