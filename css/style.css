@@ -816,42 +816,109 @@
     }
 
     /* ==========================================================================
-       7. HOW IT WORKS (3 MINIMALIST STEPS)
+       7. HOW IT WORKS (VERTICAL CONNECTED STEPPER)
        ========================================================================== */
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 28px;
+    .steps-vertical {
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-light);
+      /* border-radius: var(--radius-lg); */
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
     }
 
     .step-card {
+      position: relative;
+      cursor: pointer;
+      padding: 24px 36px 24px 32px;
+      border-bottom: 1px solid var(--border-light);
       background-color: var(--bg-white);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-md);
-      padding: 34px 28px;
-      box-shadow: var(--shadow-sm);
-      transition: var(--transition);
+      transition: background-color 0.25s ease, padding 0.25s ease;
+    }
+
+    .step-card:last-child {
+      border-bottom: none;
     }
 
     .step-card:hover {
-      border-color: var(--brand-forest);
-      transform: translateY(-4px);
+      background-color: var(--bg-offwhite);
+    }
+
+    .step-card:focus-visible {
+      outline: 2px solid var(--brand-forest);
+      outline-offset: -2px;
+    }
+
+    .step-card.is-active {
+      background-color: var(--bg-offwhite);
+      padding: 28px 36px 30px 32px;
+    }
+
+    /* Right-border vertical progress rail */
+    .step-progress {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 5px;
+      background-color: var(--brand-mint-soft);
+      overflow: hidden;
+    }
+
+    .step-progress-fill {
+      display: block;
+      width: 100%;
+      height: 0%;
+      background-color: var(--brand-forest);
+    }
+
+    .step-card.is-done .step-progress-fill {
+      height: 100%;
+      background-color: var(--brand-mint-border);
+    }
+
+    .step-card.is-active .step-progress-fill {
+      animation: stepProgressVertical 4.2s linear forwards;
+    }
+
+    .steps-vertical.is-paused .step-card.is-active .step-progress-fill {
+      animation-play-state: paused;
+    }
+
+    @keyframes stepProgressVertical {
+      from { height: 0%; }
+      to { height: 100%; }
     }
 
     .step-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 22px;
+      gap: 16px;
+    }
+
+    .step-heading {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
     }
 
     .step-num {
-      font-size: 0.85rem;
+      font-size: 0.75rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       color: var(--brand-forest);
-      padding-bottom: 4px;
-      border-bottom: 2px solid var(--brand-mint);
+      background-color: var(--brand-mint);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      transition: var(--transition);
+    }
+
+    .step-card.is-active .step-num {
+      background-color: var(--brand-forest);
+      color: var(--brand-mint);
     }
 
     .step-icon {
@@ -862,16 +929,42 @@
       display: grid;
       place-items: center;
       color: var(--brand-forest);
+      flex-shrink: 0;
+      transition: var(--transition);
+    }
+
+    .step-card.is-active .step-icon {
+      background-color: var(--brand-forest);
+      color: var(--brand-mint);
     }
 
     .step-card h3 {
-      font-size: 1.22rem;
-      margin-bottom: 10px;
+      font-size: 1.18rem;
+      margin: 0;
+    }
+
+    /* Smooth accordion expand/collapse */
+    .step-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.28s ease;
+    }
+
+    .step-body-inner {
+      overflow: hidden;
+    }
+
+    .step-card.is-active .step-body {
+      grid-template-rows: 1fr;
+      opacity: 1;
     }
 
     .step-card p {
       color: var(--text-secondary);
-      font-size: 0.94rem;
+      font-size: 0.95rem;
+      max-width: 680px;
+      padding-top: 12px;
     }
 
     /* ==========================================================================
@@ -1227,7 +1320,6 @@
         gap: 36px;
       }
 
-      .steps-grid,
       .deals-grid {
         grid-template-columns: repeat(2, 1fr);
       }
@@ -1307,10 +1399,14 @@
         display: inline-flex;
       }
 
-      .steps-grid,
       .deals-grid,
       .plan-selector {
         grid-template-columns: 1fr;
+      }
+
+      .step-card,
+      .step-card.is-active {
+        padding: 20px 24px 20px 20px;
       }
 
       .section {
