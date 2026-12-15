@@ -1353,6 +1353,15 @@
       display: none;
     }
 
+    @media (max-width: 680px) {
+      .scroll-to-top {
+        right: 16px;
+        bottom: 16px;
+        width: 44px;
+        height: 44px;
+      }
+    }
+
     /* ==========================================================================
        11. CHECKOUT & LIMIT MODAL (NO ALERT() POPUPS)
        ========================================================================== */
