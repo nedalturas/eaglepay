@@ -316,25 +316,44 @@
     .hero-trust {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px 22px;
-      padding-top: 22px;
-      border-top: 1px solid var(--border-light);
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: var(--text-secondary);
+      gap: 8px;
+      padding: 10px;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      background-color: rgba(255, 255, 255, 0.72);
+      box-shadow: var(--shadow-sm);
+      backdrop-filter: blur(10px);
     }
 
-    .hero-trust span {
+    .hero-trust-item {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      flex: 1 1 0;
+      justify-content: center;
+      gap: 9px;
+      min-width: 0;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      color: var(--text-secondary);
+      font-size: 0.79rem;
+      line-height: 1.25;
+      white-space: nowrap;
     }
 
-    .dot-forest {
-      width: 7px;
-      height: 7px;
+    .hero-trust-item strong {
+      color: var(--brand-forest);
+      font-weight: 700;
+    }
+
+    .hero-trust-icon {
+      width: 28px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       border-radius: 50%;
-      background-color: var(--brand-forest);
+      background-color: var(--brand-mint-soft);
+      color: var(--brand-forest);
       flex-shrink: 0;
     }
 
@@ -588,26 +607,11 @@
       gap: 12px;
     }
 
-    .currency-toggle {
-      display: inline-flex;
-      background-color: var(--brand-mint-soft);
-      border: 1px solid var(--brand-mint-border);
-      border-radius: var(--radius-pill);
-      padding: 3px;
-    }
-
-    .currency-btn {
-      padding: 5px 14px;
-      border-radius: var(--radius-pill);
-      font-size: 0.8rem;
+    .currency-label {
+      color: var(--text-muted);
+      font-size: 0.78rem;
       font-weight: 600;
-      color: var(--text-secondary);
-      transition: var(--transition);
-    }
-
-    .currency-btn.active {
-      background-color: var(--brand-forest);
-      color: var(--bg-white);
+      white-space: nowrap;
     }
 
     .amount-display-wrap {
@@ -713,6 +717,10 @@
       gap: 6px;
     }
 
+    .plan-title > span:first-child {
+      white-space: nowrap;
+    }
+
     .plan-tag {
       font-size: 0.68rem;
       font-weight: 700;
@@ -725,6 +733,67 @@
     .plan-sub {
       font-size: 0.8rem;
       color: var(--text-secondary);
+    }
+
+    .plan-tag-standard {
+      background-color: rgba(16, 47, 37, 0.08);
+    }
+
+    .long-term-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-offwhite);
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      text-align: left;
+      transition: var(--transition);
+    }
+
+    .long-term-toggle strong {
+      color: var(--brand-forest);
+      font-weight: 700;
+    }
+
+    .long-term-toggle svg {
+      margin-left: auto;
+      transition: transform 0.2s ease;
+    }
+
+    .long-term-toggle:hover {
+      border-color: var(--brand-mint-border);
+      background-color: var(--brand-mint-soft);
+    }
+
+    .long-term-toggle[aria-expanded="true"] svg {
+      transform: rotate(180deg);
+    }
+
+    .long-term-plans {
+      margin-top: 12px;
+    }
+
+    .long-term-plans[hidden] {
+      display: none;
+    }
+
+    .rate-disclaimer {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-left: 3px solid var(--brand-mint-border);
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      line-height: 1.55;
+    }
+
+    .rate-disclaimer strong {
+      color: var(--brand-forest);
+      font-weight: 700;
     }
 
     /* Schedule Output Panel (Soft Mint-Sage Surface Card) */
@@ -763,6 +832,11 @@
       flex-direction: column;
       gap: 16px;
       margin-bottom: 24px;
+      max-height: 330px;
+      overflow-y: auto;
+      padding-right: 6px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(16, 47, 37, 0.28) transparent;
     }
 
     .timeline-item {
@@ -1247,6 +1321,38 @@
       color: var(--brand-forest);
     }
 
+    .scroll-to-top {
+      position: fixed;
+      z-index: 30;
+      right: 24px;
+      bottom: 24px;
+      width: 46px;
+      height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 50%;
+      background-color: var(--brand-forest);
+      color: var(--bg-white);
+      box-shadow: var(--shadow-card);
+      transition: var(--transition);
+    }
+
+    .scroll-to-top:hover {
+      background-color: var(--brand-forest-hover);
+      transform: translateY(-2px);
+    }
+
+    .scroll-to-top:focus-visible {
+      outline: 3px solid var(--brand-mint);
+      outline-offset: 3px;
+    }
+
+    .scroll-to-top[hidden] {
+      display: none;
+    }
+
     /* ==========================================================================
        11. CHECKOUT & LIMIT MODAL (NO ALERT() POPUPS)
        ========================================================================== */
@@ -1328,6 +1434,15 @@
     @media (max-width: 680px) {
       .hero {
         padding: 36px 0 52px;
+      }
+
+      .hero-trust {
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+
+      .hero-trust-item {
+        flex: initial;
       }
 
       .hero-stage {
