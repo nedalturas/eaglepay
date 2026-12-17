@@ -414,7 +414,14 @@
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 32px;
+      margin-bottom: 10px;
+    }
+
+    .hero-cta-note {
+      margin: 0 0 32px;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      line-height: 1.4;
     }
 
     .hero-trust {
@@ -1608,6 +1615,274 @@
     }
 
     /* ==========================================================================
+       HOLIDAY LIMIT REGISTRATION
+       ========================================================================== */
+    .registration-page {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 88% 12%, rgba(214, 169, 79, 0.12), transparent 18rem),
+        radial-gradient(circle at 8% 88%, rgba(201, 111, 89, 0.08), transparent 16rem),
+        var(--bg-offwhite);
+      background-image:
+        radial-gradient(circle at 88% 12%, rgba(214, 169, 79, 0.12), transparent 18rem),
+        radial-gradient(circle at 8% 88%, rgba(201, 111, 89, 0.08), transparent 16rem),
+        var(--holiday-pattern);
+      background-size: auto, auto, 180px 156px;
+    }
+
+    .registration-header {
+      background-color: rgba(255, 255, 255, 0.92);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .registration-header .nav-wrap {
+      height: 68px;
+    }
+
+    .registration-wrap {
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 52px 24px 72px;
+    }
+
+    .registration-intro {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .registration-intro h1 {
+      font-size: clamp(1.75rem, 4vw, 2.35rem);
+      margin-bottom: 8px;
+    }
+
+    .registration-intro p {
+      color: var(--text-secondary);
+    }
+
+    .registration-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .registration-progress {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 1px solid var(--border-light);
+      background: var(--bg-offwhite);
+    }
+
+    .registration-progress-item {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 64px;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .registration-progress-item:not(:last-child)::after {
+      position: absolute;
+      top: 50%;
+      right: 0;
+      width: 1px;
+      height: 28px;
+      background: var(--border-light);
+      content: "";
+      transform: translateY(-50%);
+    }
+
+    .registration-progress-item.active,
+    .registration-progress-item.complete {
+      color: var(--brand-forest);
+    }
+
+    .registration-step-number {
+      width: 28px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border-medium);
+      border-radius: 50%;
+      background: var(--bg-white);
+      font-size: 0.78rem;
+    }
+
+    .registration-progress-item.active .registration-step-number,
+    .registration-progress-item.complete .registration-step-number {
+      border-color: var(--brand-forest);
+      background: var(--brand-forest);
+      color: var(--bg-white);
+    }
+
+    .registration-body {
+      padding: 36px;
+    }
+
+    .registration-step {
+      display: none;
+    }
+
+    .registration-step.active {
+      display: block;
+    }
+
+    .registration-step h2 {
+      font-size: 1.45rem;
+      margin-bottom: 6px;
+    }
+
+    .registration-step-desc {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      margin-bottom: 24px;
+    }
+
+    .registration-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .registration-field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .registration-field.full {
+      grid-column: 1 / -1;
+    }
+
+    .registration-field label {
+      color: var(--brand-forest);
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .registration-field input,
+    .registration-field select {
+      width: 100%;
+      min-height: 48px;
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-sm);
+      background: var(--bg-white);
+      color: var(--text-primary);
+      padding: 0 14px;
+      font: inherit;
+      outline: none;
+    }
+
+    .registration-field input:focus,
+    .registration-field select:focus {
+      border-color: var(--brand-forest);
+      box-shadow: 0 0 0 3px rgba(216, 240, 213, 0.85);
+    }
+
+    .registration-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .registration-actions .btn {
+      min-width: 150px;
+    }
+
+    .id-upload {
+      display: grid;
+      place-items: center;
+      min-height: 210px;
+      border: 1.5px dashed var(--brand-mint-border);
+      border-radius: var(--radius-md);
+      background: var(--brand-mint-soft);
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .id-upload input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+
+    .id-upload-icon {
+      width: 48px;
+      height: 48px;
+      display: inline-grid;
+      place-items: center;
+      margin-bottom: 10px;
+      border-radius: 50%;
+      background: var(--bg-white);
+      color: var(--brand-forest);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .id-upload strong {
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .id-upload small {
+      color: var(--text-muted);
+    }
+
+    .id-upload-file {
+      display: none;
+      margin-top: 12px;
+      color: var(--brand-forest);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .id-upload.has-file .id-upload-file {
+      display: block;
+    }
+
+    .registration-success {
+      text-align: center;
+      padding: 18px 0 8px;
+    }
+
+    .registration-success-icon {
+      width: 72px;
+      height: 72px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background: var(--brand-mint);
+      color: var(--brand-forest);
+    }
+
+    .registration-success h2 {
+      margin-bottom: 8px;
+    }
+
+    .registration-success p {
+      max-width: 480px;
+      margin: 0 auto 24px;
+      color: var(--text-secondary);
+    }
+
+    .registration-disclaimer {
+      margin-top: 18px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+    }
+
+    /* ==========================================================================
        12. RESPONSIVE BREAKPOINTS
        ========================================================================== */
     @media (max-width: 960px) {
@@ -1659,6 +1934,41 @@
     @media (max-width: 680px) {
       :root {
         --footer-reveal-height: 240px;
+      }
+
+      .registration-wrap {
+        padding: 36px 16px 52px;
+      }
+
+      .registration-progress-item {
+        min-height: 58px;
+        gap: 6px;
+        font-size: 0.72rem;
+      }
+
+      .registration-progress-item span:last-child {
+        display: none;
+      }
+
+      .registration-body {
+        padding: 26px 18px;
+      }
+
+      .registration-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .registration-field.full {
+        grid-column: auto;
+      }
+
+      .registration-actions {
+        align-items: stretch;
+        flex-direction: column-reverse;
+      }
+
+      .registration-actions .btn {
+        width: 100%;
       }
 
       .hero {

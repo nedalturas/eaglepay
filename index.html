@@ -34,7 +34,7 @@
         <a href="#faq">FAQ</a>
       </nav>
 
-      <button type="button" class="btn btn-primary btn-sm header-cta" onclick="openPartnerModal('Eagle Pay Holiday Limit')">Check Limit</button>
+      <a href="register.html" class="btn btn-primary btn-sm header-cta">Check Limit</a>
       <button
         type="button"
         class="mobile-menu-toggle"
@@ -80,9 +80,10 @@
           </p>
 
           <div class="hero-actions">
-            <a href="#partners" class="btn btn-primary">Explore ShoPay &amp; Deals</a>
+            <a href="register.html" class="btn btn-primary">Get My Holiday Limit</a>
             <a href="#calculator" class="btn btn-outline">Calculate Payments</a>
           </div>
+          <p class="hero-cta-note">Free account · Valid ID required · Subject to approval</p>
 
           <div class="hero-trust">
             <div class="hero-trust-item">
@@ -554,7 +555,7 @@
         <span class="eyebrow">Eagle Pay × ShoPay • Gift Now, Pay Next Year</span>
         <h2>Make every Christmas gift effortless.</h2>
         <p>Apply for a holiday limit online and shop with ₱0 due today across ShopayNext and participating Eagle Pay merchants. Eligible applications may receive a decision within minutes; additional verification can take longer.</p>
-        <button class="btn btn-mint" onclick="openPartnerModal('Eagle Pay × ShoPay Holiday Limit')">Activate Holiday Limit</button>
+        <a href="register.html" class="btn btn-mint">Activate Holiday Limit</a>
       </div>
     </div>
   </section>
@@ -660,11 +661,13 @@
         });
       }
 
-      // Format future dates cleanly
-      function getFutureDate(daysToAdd) {
-        const d = new Date();
-        d.setDate(d.getDate() + daysToAdd);
-        return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      // Format future calendar months cleanly, preserving the current day
+      function getFutureDate(monthsToAdd) {
+        const today = new Date();
+        const targetMonth = new Date(today.getFullYear(), today.getMonth() + monthsToAdd, 1);
+        const lastDayOfTargetMonth = new Date(targetMonth.getFullYear(), targetMonth.getMonth() + 1, 0).getDate();
+        targetMonth.setDate(Math.min(today.getDate(), lastDayOfTargetMonth));
+        return targetMonth.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
       }
 
       // Keep partner deal prices in Philippine pesos
@@ -714,7 +717,7 @@
         `;
 
         for (let i = 1; i <= months; i++) {
-          const dateLabel = getFutureDate(i * 30);
+          const dateLabel = getFutureDate(i);
           const noteLabel = months === 1
             ? 'Pay in full next month'
             : isLongTerm
@@ -882,7 +885,7 @@
       const modal = document.getElementById('partnerModal');
       document.getElementById('modalTitle').textContent = merchantName;
       document.getElementById('modalDesc').textContent =
-        `Shop Christmas deals with ${merchantName} and select ShoPayLater or Eagle Pay at checkout for ₱0 due today and 0% interest holiday splits.`;
+        `Shop Christmas deals with ${merchantName} and select ShopayNext or Eagle Pay at checkout for ₱0 due today and 0% interest holiday splits.`;
       modal.classList.add('active');
     }
 
